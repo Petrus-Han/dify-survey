@@ -3,6 +3,8 @@ import Image from "next/image";
 import { listSubmissions } from "@/lib/storage";
 import { questions } from "@/lib/questions";
 
+export const dynamic = "force-dynamic";
+
 function buildStats(submissions) {
   const singleQuestions = questions.filter((question) => question.type === "single");
   const textQuestions = questions.filter((question) => question.type === "text");
