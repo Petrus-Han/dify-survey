@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { questions, surveyDescription, surveyTitle } from "@/lib/questions";
 
-export default function HomePage() {
+export default async function HomePage({ searchParams }) {
+  const resolvedSearchParams = await searchParams;
+  const submitError = resolvedSearchParams?.error === "submit";
+
   return (
     <main className="shell">
       <header className="topbar">
@@ -64,6 +67,16 @@ export default function HomePage() {
       </section>
 
       <section className="single-column form-spacing">
+        {submitError ? (
+          <section className="card section-card">
+            <div className="eyebrow">Submit Error</div>
+            <h2>提交失败，请重试</h2>
+            <p className="section-copy">
+              可能是存储服务暂时不可用。请再次提交；若持续失败，请检查 Vercel 的 `BLOB_READ_WRITE_TOKEN` 配置。
+            </p>
+          </section>
+        ) : null}
+
         <form className="survey-form" action="/api/submit" method="POST">
           <section className="card section-card">
             <div className="eyebrow">Section 1</div>

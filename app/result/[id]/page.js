@@ -39,7 +39,8 @@ function buildTextResultItems(submission) {
 }
 
 export default async function ResultPage({ params }) {
-  const submission = await getSubmissionById(params.id);
+  const { id } = await params;
+  const submission = await getSubmissionById(id);
 
   if (!submission) {
     notFound();

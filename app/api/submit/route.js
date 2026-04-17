@@ -1,6 +1,5 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { getAppUrl } from "@/lib/app-url";
 import { questions } from "@/lib/questions";
 import { saveSubmission } from "@/lib/storage";
 
@@ -59,6 +58,8 @@ function buildScoreSummary(answers) {
 }
 
 export async function POST(request) {
+  const origin = new URL(request.url).origin;
+
   try {
     const formData = await request.formData();
     const answers = buildAnswers(formData);
@@ -76,8 +77,9 @@ export async function POST(request) {
 
     await saveSubmission(submission);
 
-    return NextResponse.redirect(new URL(`/result/${submissionId}`, getAppUrl()));
-  } catch {
-    return NextResponse.redirect(new URL("/?error=submit", getAppUrl()));
+    return NextResponse.redirect(new URL(`/result/${submissionId}`, origin), { status: 303 });
+  } catch (error) {
+    console.error("[submit] failed to save survey submission", error);
+    return NextResponse.redirect(new URL("/?error=submit", origin), { status: 303 });
   }
 }
